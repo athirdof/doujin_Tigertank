@@ -136,13 +136,35 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 		}), { headers: response.headers });
 	}
 
-	function loadFetch(file, tracker, fileSize, raw) {
+	async function fetchWebExportFile(file, fileSize) {
+        const url = new URL(file, document.baseURI);
+        if (url.pathname.endsWith("/index.wasm")) {
+            try {
+                const compressedUrl = new URL(url);
+                compressedUrl.pathname += ".br";
+                const compressed = await fetch(compressedUrl);
+                if (compressed.ok && compressed.body) {
+                    const decoderUrl = new URL("index.brotli.js", url);
+                    const { decompress } = await import(decoderUrl.href);
+                    const bytes = decompress(new Uint8Array(await compressed.arrayBuffer()), fileSize);
+                    return new Response(bytes, {
+                        headers: { "Content-Type": "application/wasm" },
+                    });
+                }
+            } catch {
+                // Older browsers and failed requests use the stock Godot URL.
+            }
+        }
+        return fetch(file);
+    }
+
+    function loadFetch(file, tracker, fileSize, raw) {
 		tracker[file] = {
 			total: fileSize || 0,
 			loaded: 0,
 			done: false,
 		};
-		return fetch(file).then(function (response) {
+		return fetchWebExportFile(file, fileSize).then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}
