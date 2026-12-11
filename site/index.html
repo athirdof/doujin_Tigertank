@@ -92,7 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>#rotate-phone{display:none}@media (pointer:coarse) and (orientation:portrait){#rotate-phone{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#141210;color:white;font:600 18px system-ui;text-align:center}}</style><script>document.addEventListener('DOMContentLoaded', () => {const hint = document.createElement('div'); hint.id = 'rotate-phone'; hint.textContent = '請將手機轉為橫向遊玩'; document.body.appendChild(hint);});</script>
+<style>#rotate-phone,#mobile-fullscreen{display:none}@media (pointer:coarse) and (orientation:landscape){#mobile-fullscreen:not([hidden]){display:block;position:fixed;right:max(8px,env(safe-area-inset-right));top:48%;z-index:999;padding:7px 8px;border:1px solid #aaa;border-radius:4px;background:#1a1816cc;color:white;font:600 12px system-ui}}@media (pointer:coarse) and (orientation:portrait){#rotate-phone{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#141210;color:white;font:600 18px system-ui;text-align:center}}</style><script>document.addEventListener('DOMContentLoaded', () => {const hint = document.createElement('div'); hint.id = 'rotate-phone'; hint.textContent = '請將手機轉為橫向遊玩'; document.body.appendChild(hint); if (document.documentElement.requestFullscreen && document.fullscreenEnabled) {const full = document.createElement('button'); full.id = 'mobile-fullscreen'; full.textContent = '全螢幕'; full.onclick = () => document.documentElement.requestFullscreen().catch(() => {}); document.addEventListener('fullscreenchange', () => {full.hidden = !!document.fullscreenElement;}); document.body.appendChild(full);}});</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +111,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7493784,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7494824,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
